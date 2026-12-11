@@ -1,0 +1,34 @@
+# IDE and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Build outputs
+build/
+dist/
+out/
+.gradle/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.a
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+keystore.properties
+*.jks
+*.keystore
+
+# CAD temporary files
+*.lck
+*.bak
+*.tmp
