@@ -1,0 +1,35 @@
+name: SifoScale repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check required project documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(
+            README.md
+            docs/product-requirements.md
+            docs/architecture.md
+            docs/hardware-specification.md
+            docs/firmware-specification.md
+            docs/metrology-plan.md
+            docs/communication-protocol.md
+            docs/zma-approval.md
+          )
+          for file in "${required[@]}"; do
+            test -s "$file" || { echo "Missing or empty: $file"; exit 1; }
+          done
+          echo "Required SifoScale project documents are present."
